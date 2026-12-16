@@ -1,4 +1,4 @@
-const CACHE='tcva-terminale-v17';
+const CACHE='tcva-terminale-v18';
 const FILES=['./','./index.html','./e5-academy.html','./e5-simulateur.html','./manifest.webmanifest','./suivi-config.js','./suivi-eleve.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&(k==='tcva-v11'||k.startsWith('tcva-terminale-'))).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
